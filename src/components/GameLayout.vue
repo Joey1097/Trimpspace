@@ -8,10 +8,12 @@
   <main class="game-layout">
     <!-- 左侧面板: 资源与人口 -->
     <aside class="panel left-panel">
-      <h2 class="panel-title">📊 Logistics</h2>
-      <ResourceDisplay />
-      <h3 class="section-title">👥 Population</h3>
-      <JobManager />
+      <div class="panel-content">
+        <h2 class="panel-title">📊 Logistics</h2>
+        <ResourceDisplay />
+        <h3 class="section-title">👥 Population</h3>
+        <JobManager />
+      </div>
     </aside>
 
     <!-- 中央面板: 战斗区域 -->
@@ -21,9 +23,10 @@
 
     <!-- 右侧面板: 建筑与升级 -->
     <aside class="panel right-panel">
-      <h2 class="panel-title">🔧 Engineering</h2>
-      <BuildingList />
-      <!-- Phase 3: TechTree (待实现) -->
+      <div class="panel-content">
+        <h2 class="panel-title">🔧 Engineering</h2>
+        <BuildingList />
+      </div>
     </aside>
   </main>
 </template>
@@ -43,13 +46,29 @@ import BuildingList from './RightPanel/BuildingList.vue'
   padding: var(--space-md);
   flex: 1;
   min-height: 0;
+  height: 100%;
   overflow: hidden;
 }
 
 .panel {
   display: flex;
   flex-direction: column;
+  min-height: 0;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-md);
+}
+
+/* 左右面板内容可滚动 */
+.left-panel,
+.right-panel {
   overflow: hidden;
+}
+
+.panel-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-md);
 }
 
 .panel-title {
@@ -64,6 +83,10 @@ import BuildingList from './RightPanel/BuildingList.vue'
   letter-spacing: 0.1em;
   color: var(--text-secondary);
   border-bottom: 1px solid var(--border-glow);
+  position: sticky;
+  top: 0;
+  background: var(--bg-panel);
+  z-index: 1;
 }
 
 .section-title {
@@ -78,40 +101,35 @@ import BuildingList from './RightPanel/BuildingList.vue'
   color: var(--text-muted);
 }
 
-.left-panel,
-.right-panel {
-  overflow-y: auto;
-}
-
+/* 中央面板：战斗区域始终居中 */
 .center-panel {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  padding: var(--space-md);
+  overflow: hidden;
 }
 
 /* 响应式布局 */
 @media (max-width: 1024px) {
   .game-layout {
     grid-template-columns: 1fr 1fr;
-    grid-template-rows: auto 1fr;
+    grid-template-rows: minmax(350px, 1fr) auto;
   }
   
   .center-panel {
     grid-column: 1 / -1;
     order: -1;
-    max-height: 400px;
   }
 }
 
 @media (max-width: 640px) {
   .game-layout {
     grid-template-columns: 1fr;
+    grid-template-rows: minmax(300px, 1fr) auto auto;
     padding: var(--space-sm);
-  }
-  
-  .center-panel {
-    max-height: 300px;
   }
 }
 </style>
+
