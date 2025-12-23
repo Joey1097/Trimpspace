@@ -11,6 +11,8 @@ Pinia 状态管理仓库。
 | `buildingStore.js` | 建筑购买与效果系统 |
 | `combatStore.js` | 战斗系统 (敌人管理、飞船攻击、波次控制) |
 | `populationStore.js` | 人口管理 (6 种职业、分配与效果计算) |
+| `prestigeStore.js` | 转生系统 (Void Matter、永久升级) |
+| `saveStore.js` | 存档系统 (LocalStorage 保存/加载) |
 
 ---
 

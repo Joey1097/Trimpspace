@@ -21,11 +21,13 @@
       <CombatGrid />
     </section>
 
-    <!-- 右侧面板: 建筑与升级 -->
+    <!-- 右侧面板: 建筑与转生 -->
     <aside class="panel right-panel">
       <div class="panel-content">
         <h2 class="panel-title">🔧 Engineering</h2>
         <BuildingList />
+        <h3 class="section-title">🌀 Prestige</h3>
+        <PrestigePanel />
       </div>
     </aside>
   </main>
@@ -36,6 +38,7 @@ import ResourceDisplay from './LeftPanel/ResourceDisplay.vue'
 import JobManager from './LeftPanel/JobManager.vue'
 import CombatGrid from './CenterPanel/CombatGrid.vue'
 import BuildingList from './RightPanel/BuildingList.vue'
+import PrestigePanel from './RightPanel/PrestigePanel.vue'
 </script>
 
 <style scoped>

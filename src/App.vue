@@ -1,5 +1,5 @@
 <!--
-  @Input: GameLayout 组件
+  @Input: GameLayout 组件, saveStore
   @Output: 游戏主界面
   @Pos: Vue 根组件
   @Notice: If this file changes, update this block AND the folder's README.
@@ -15,15 +15,27 @@
 import Header from './components/Header.vue'
 import GameLayout from './components/GameLayout.vue'
 import { useGameLoopStore } from './stores/gameLoopStore'
+import { useSaveStore } from './stores/saveStore'
 import { onMounted, onUnmounted } from 'vue'
 
 const gameLoop = useGameLoopStore()
+const saveStore = useSaveStore()
 
 onMounted(() => {
+  // 尝试加载存档
+  saveStore.load()
+  
+  // 启动游戏循环
   gameLoop.start()
+  
+  // 启动自动保存
+  saveStore.startAutoSave()
 })
 
 onUnmounted(() => {
+  // 保存并停止
+  saveStore.save()
+  saveStore.stopAutoSave()
   gameLoop.stop()
 })
 </script>
