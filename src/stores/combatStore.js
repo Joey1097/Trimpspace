@@ -1,5 +1,5 @@
 /**
- * @Input: resourceStore (击杀奖励)
+ * @Input: resourceStore (击杀奖励), populationStore (飞行员加成)
  * @Output: 战斗状态、敌人管理、攻击逻辑、波次控制
  * @Pos: 战斗系统核心 Store，管理整个战斗流程
  * @Notice: If this file changes, update this block AND the folder's README.
@@ -7,6 +7,7 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import { useResourceStore } from './resourceStore'
+import { usePopulationStore } from './populationStore'
 
 // 战斗配置
 const GRID_COLS = 8
@@ -215,9 +216,11 @@ export const useCombatStore = defineStore('combat', () => {
     
     if (!target) return
     
-    // 计算伤害
+    // 计算伤害 (基础 + 飞行员加成)
+    const populationStore = usePopulationStore()
+    const pilotBonus = populationStore.getPilotAttackBonus()
     const typeDef = ENEMY_TYPES[target.type]
-    let damage = ship.value.attack
+    let damage = ship.value.attack + pilotBonus
     if (typeDef.damageReduction) {
       damage = Math.floor(damage * (1 - typeDef.damageReduction))
     }

@@ -10,7 +10,8 @@
     <aside class="panel left-panel">
       <h2 class="panel-title">📊 Logistics</h2>
       <ResourceDisplay />
-      <!-- Phase 3: JobManager -->
+      <h3 class="section-title">👥 Population</h3>
+      <JobManager />
     </aside>
 
     <!-- 中央面板: 战斗区域 -->
@@ -22,13 +23,14 @@
     <aside class="panel right-panel">
       <h2 class="panel-title">🔧 Engineering</h2>
       <BuildingList />
-      <!-- Phase 3: UpgradeTree -->
+      <!-- Phase 3: TechTree (待实现) -->
     </aside>
   </main>
 </template>
 
 <script setup>
 import ResourceDisplay from './LeftPanel/ResourceDisplay.vue'
+import JobManager from './LeftPanel/JobManager.vue'
 import CombatGrid from './CenterPanel/CombatGrid.vue'
 import BuildingList from './RightPanel/BuildingList.vue'
 </script>
@@ -62,6 +64,18 @@ import BuildingList from './RightPanel/BuildingList.vue'
   letter-spacing: 0.1em;
   color: var(--text-secondary);
   border-bottom: 1px solid var(--border-glow);
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin: var(--space-md) 0 var(--space-sm) 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
 }
 
 .left-panel,
