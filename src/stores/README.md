@@ -13,6 +13,7 @@ Pinia 状态管理仓库。
 | `populationStore.js` | 人口管理 (6 种职业、分配与效果计算) |
 | `prestigeStore.js` | 转生系统 (Void Matter、永久升级) |
 | `saveStore.js` | 存档系统 (LocalStorage 保存/加载) |
+| `achievementStore.js` | 成就系统 (成就定义、检测、解锁) |
 
 ---
 

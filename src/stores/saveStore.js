@@ -39,10 +39,10 @@ export const useSaveStore = defineStore('save', () => {
       timestamp: Date.now(),
       
       resources: {
-        credits: resourceStore.resources.credits.amount,
-        scrap: resourceStore.resources.scrap.amount,
-        energy: resourceStore.resources.energy.amount,
-        science: resourceStore.resources.science.amount
+        credits: resourceStore.resources.credits,
+        scrap: resourceStore.resources.scrap,
+        energy: resourceStore.resources.energy,
+        science: resourceStore.resources.science
       },
       
       population: {
@@ -122,10 +122,10 @@ export const useSaveStore = defineStore('save', () => {
 
     // 资源
     if (data.resources) {
-      resourceStore.resources.credits.amount = data.resources.credits || 0
-      resourceStore.resources.scrap.amount = data.resources.scrap || 0
-      resourceStore.resources.energy.amount = data.resources.energy || 0
-      resourceStore.resources.science.amount = data.resources.science || 0
+      resourceStore.resources.credits = data.resources.credits || 0
+      resourceStore.resources.scrap = data.resources.scrap || 0
+      resourceStore.resources.energy = data.resources.energy || 0
+      resourceStore.resources.science = data.resources.science || 0
     }
 
     // 人口

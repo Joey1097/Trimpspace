@@ -1,5 +1,5 @@
 /**
- * @Input: resourceStore (击杀奖励), populationStore (飞行员加成)
+ * @Input: resourceStore (击杀奖励), populationStore (飞行员加成), soundEngine (音效)
  * @Output: 战斗状态、敌人管理、攻击逻辑、波次控制
  * @Pos: 战斗系统核心 Store，管理整个战斗流程
  * @Notice: If this file changes, update this block AND the folder's README.
@@ -8,6 +8,7 @@ import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import { useResourceStore } from './resourceStore'
 import { usePopulationStore } from './populationStore'
+import { soundEngine } from '../utils/soundEngine'
 
 // 战斗配置
 const GRID_COLS = 8
@@ -231,6 +232,9 @@ export const useCombatStore = defineStore('combat', () => {
     // 添加激光效果
     addLaserEffect(target.position)
     
+    // 播放射击音效
+    soundEngine.playLaserShoot()
+    
     // 添加伤害数字
     addDamageNumber(damage, target.position)
     
@@ -253,6 +257,9 @@ export const useCombatStore = defineStore('combat', () => {
     }
     
     removeEnemy(enemy.id)
+    
+    // 播放爆炸音效
+    soundEngine.playExplosion()
     
     // 检查波次完成
     if (enemies.value.length === 0 && waveEnemiesSpawned.value >= waveEnemiesTotal.value) {

@@ -8,9 +8,10 @@ Vue 3 UI 组件。
 |-----------|------|
 | `Header.vue` | 顶部导航栏 |
 | `GameLayout.vue` | 三栏布局容器 |
+| `AchievementToast.vue` | 成就解锁弹窗通知 |
 | `LeftPanel/` | 左侧面板组件 (资源、人口) |
 | `CenterPanel/` | 中央战斗区域组件 |
-| `RightPanel/` | 右侧面板组件 (建筑、升级) |
+| `RightPanel/` | 右侧面板组件 (建筑、转生) |
 
 ---
 
