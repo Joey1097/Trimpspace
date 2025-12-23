@@ -1,5 +1,5 @@
 <!--
-  @Input: 无
+  @Input: gameLoopStore, combatStore
   @Output: 顶部导航栏 UI
   @Pos: 游戏头部组件，显示标题和控制按钮
   @Notice: If this file changes, update this block AND the folder's README.
@@ -35,15 +35,15 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { computed } from 'vue'
+import { storeToRefs } from 'pinia'
 import { useGameLoopStore } from '../stores/gameLoopStore'
+import { useCombatStore } from '../stores/combatStore'
 
 const gameLoop = useGameLoopStore()
+const combatStore = useCombatStore()
 
-// 暂时硬编码，Phase 2 从 CombatStore 获取
-const sector = ref(1)
-const wave = ref(1)
-
+const { sector, wave } = storeToRefs(combatStore)
 const isPaused = computed(() => gameLoop.isPaused)
 
 function togglePause() {

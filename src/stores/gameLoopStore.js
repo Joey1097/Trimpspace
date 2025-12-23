@@ -1,5 +1,5 @@
 /**
- * @Input: resourceStore
+ * @Input: resourceStore, combatStore
  * @Output: 游戏主循环控制、tick 事件
  * @Pos: 游戏心跳管理，协调各系统更新
  * @Notice: If this file changes, update this block AND the folder's README.
@@ -7,6 +7,7 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import { useResourceStore } from './resourceStore'
+import { useCombatStore } from './combatStore'
 
 // 游戏配置
 const TICKS_PER_SECOND = 10
@@ -37,12 +38,13 @@ export const useGameLoopStore = defineStore('gameLoop', () => {
 
     // 获取其他 stores
     const resourceStore = useResourceStore()
+    const combatStore = useCombatStore()
 
     // 1. 资源生产
     resourceStore.produce(deltaTime)
 
-    // 2. 战斗更新（Phase 2 实现）
-    // combatStore.update(deltaTime)
+    // 2. 战斗更新
+    combatStore.update(deltaTime)
 
     // 3. 其他系统更新...
   }
@@ -52,6 +54,10 @@ export const useGameLoopStore = defineStore('gameLoop', () => {
    */
   function start() {
     if (intervalId.value) return // 已在运行
+
+    // 初始化战斗系统
+    const combatStore = useCombatStore()
+    combatStore.init()
 
     lastTick.value = Date.now()
     intervalId.value = setInterval(tick, TICK_INTERVAL_MS)
