@@ -33,15 +33,10 @@
     <div class="resource-row">
       <span class="resource-icon" style="color: var(--color-energy)">⚡</span>
       <span class="resource-name">Energy</span>
-      <div class="resource-bar-container">
-        <div 
-          class="resource-bar" 
-          :style="{ width: energyPercent + '%' }"
-        ></div>
-        <span class="resource-bar-text">
-          {{ formatNumber(resources.energy) }} / {{ caps.energy }}
-        </span>
-      </div>
+      <span class="resource-value number">
+        {{ formatInt(resources.energy) }}
+        <span class="resource-cap">/ {{ caps.energy }}</span>
+      </span>
       <span class="resource-rate" :class="rateClass(energyRate)">
         {{ formatRate(energyRate) }}
       </span>
@@ -87,6 +82,11 @@ function formatNumber(num) {
   if (num >= 1e9) return (num / 1e9).toFixed(2) + 'B'
   if (num >= 1e6) return (num / 1e6).toFixed(2) + 'M'
   if (num >= 1e3) return (num / 1e3).toFixed(2) + 'K'
+  return Math.floor(num).toLocaleString()
+}
+
+// 格式化为整数
+function formatInt(num) {
   return Math.floor(num).toLocaleString()
 }
 

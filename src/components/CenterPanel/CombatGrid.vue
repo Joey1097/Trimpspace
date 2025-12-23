@@ -61,14 +61,14 @@
         <span class="status-icon">❤️</span>
         <div class="bar-container">
           <div class="bar-fill" :style="{ width: shipHpPercent + '%' }"></div>
-          <span class="bar-text">{{ ship.hp }} / {{ ship.maxHp }}</span>
+          <span class="bar-text">{{ Math.floor(ship.hp) }} / {{ Math.floor(ship.maxHp) }}</span>
         </div>
       </div>
       <div class="status-bar shield-bar">
         <span class="status-icon">🛡️</span>
         <div class="bar-container">
           <div class="bar-fill" :style="{ width: shipShieldPercent + '%' }"></div>
-          <span class="bar-text">{{ ship.shield }} / {{ ship.maxShield }}</span>
+          <span class="bar-text">{{ Math.floor(ship.shield) }} / {{ Math.floor(ship.maxShield) }}</span>
         </div>
       </div>
     </div>
